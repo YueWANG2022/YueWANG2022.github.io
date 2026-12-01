@@ -59,7 +59,7 @@
 
     </section>
 
-    <section id="education">
+    <section id="education" class="collapsible-section is-collapsed">
       <h2><i class="fas fa-graduation-cap" aria-hidden="true"></i>Education</h2>
       <ul class="news timeline">
         <li><span class="date">2023–present</span><span><strong>PhD</strong>, King's College London
@@ -73,9 +73,12 @@
         <li><span class="date">2021–2022</span><span><strong>MA</strong>, <a href="https://cde.nus.edu.sg/" target="_blank" rel="noopener">College of Design and Engineering</a>, National University of Singapore</span></li>
         <li><span class="date">2016–2021</span><span><strong>BEng</strong>, Southeast University</span></li>
       </ul>
+      <button type="button" class="expand-btn sec-toggle" aria-expanded="false" aria-controls="education" aria-label="Show education" title="Show more">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
     </section>
 
-    <section id="experience">
+    <section id="experience" class="collapsible-section is-collapsed">
       <h2><i class="fas fa-laptop-code" aria-hidden="true"></i>Experience</h2>
       <ul class="news timeline">
         <li><span class="date">2026</span><span><strong>Seminar Lead</strong>, <a href="https://www.ucl.ac.uk/" target="_blank" rel="noopener">University College London</a></span></li>
@@ -83,6 +86,9 @@
         <li><span class="date">2024–2026</span><span><strong>AI Engineer (Research Assistant)</strong>, <a href="https://www.kcl.ac.uk/business" target="_blank" rel="noopener">King's Business School</a>, King's College London</span></li>
         <li><span class="date">2024–2026</span><span><strong>Seminar Lead &amp; Python Workshop Tutor</strong>, <a href="https://www.kcl.ac.uk/" target="_blank" rel="noopener">King's College London</a></span></li>
       </ul>
+      <button type="button" class="expand-btn sec-toggle" aria-expanded="false" aria-controls="experience" aria-label="Show experience" title="Show more">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
     </section>
 
     <section id="news">
@@ -168,7 +174,7 @@
       </ol>
     </section>
 
-    <section id="teaching">
+    <section id="teaching" class="collapsible-section is-collapsed">
       <h2><i class="fas fa-person-chalkboard" aria-hidden="true"></i>Teaching</h2>
 
       <h3>Seminar Lead</h3>
@@ -187,9 +193,12 @@
         <li><a href="https://www.kcl.ac.uk/geography/undergraduate/spatial-data-science" target="_blank" rel="noopener">5SSG2059 Foundations of Spatial Data Science</a>, Dept. of Geography, King's College London</li>
         <li><a href="https://www.kcl.ac.uk/geography/undergraduate/spatial-data-science" target="_blank" rel="noopener">6SSG3077 Applications of Spatial Data Science</a>, Dept. of Geography, King's College London</li>
       </ul>
+      <button type="button" class="expand-btn sec-toggle" aria-expanded="false" aria-controls="teaching" aria-label="Show teaching" title="Show more">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
     </section>
 
-    <section id="services">
+    <section id="services" class="collapsible-section is-collapsed">
       <h2><i class="fas fa-pen-nib" aria-hidden="true"></i>Services</h2>
 
       <h3>Journal Reviewer</h3>
@@ -203,6 +212,9 @@
         <li><a href="https://2026.geoaiconference.org/" target="_blank" rel="noopener">International Conference on Geospatial Artificial Intelligence (GeoAI)</a></li>
         <li><a href="https://gisruk.github.io/" target="_blank" rel="noopener">GIS Research UK Conference (GISRUK)</a></li>
       </ul>
+      <button type="button" class="expand-btn sec-toggle" aria-expanded="false" aria-controls="services" aria-label="Show services" title="Show more">
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
     </section>
 
     <footer>
@@ -326,6 +338,33 @@
       btn.title = expanded ? 'Show less' : 'Show more';
     });
     // 使用自然高度，字体加载、屏幕变化及展开后均无需手动测量。
+  })();
+
+  // 可折叠小节（Education / Experience / Teaching / Services）
+  (function () {
+    function setOpen(sec, open) {
+      sec.classList.toggle('is-collapsed', !open);
+      const b = sec.querySelector('.sec-toggle');
+      if (b) {
+        b.setAttribute('aria-expanded', String(open));
+        b.title = open ? 'Show less' : 'Show more';
+      }
+    }
+    document.querySelectorAll('.sec-toggle').forEach(b => {
+      b.addEventListener('click', () => {
+        const sec = b.closest('.collapsible-section');
+        setOpen(sec, sec.classList.contains('is-collapsed'));
+      });
+    });
+    function openFromHash(hash) {
+      if (!hash) return;
+      const sec = document.querySelector(hash);
+      if (sec && sec.classList.contains('collapsible-section')) setOpen(sec, true);
+    }
+    document.querySelectorAll('.toc a').forEach(a => {
+      a.addEventListener('click', () => openFromHash(a.getAttribute('href')));
+    });
+    openFromHash(location.hash);
   })();
 
   // 滚动时高亮左侧目录
