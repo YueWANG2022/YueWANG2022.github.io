@@ -319,6 +319,25 @@
     });
   });
 
+  // Experience：课程标签默认收起，行尾小箭头展开
+  document.querySelectorAll('#experience .timeline li .affiliations').forEach(function (tags) {
+    tags.classList.add('is-hidden');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tag-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Show courses');
+    btn.title = 'Show courses';
+    btn.innerHTML = '<i class="fas fa-chevron-down" aria-hidden="true"></i>';
+    tags.parentNode.insertBefore(btn, tags);
+    btn.addEventListener('click', function () {
+      const open = tags.classList.toggle('is-hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Hide courses' : 'Show courses');
+      btn.title = open ? 'Hide courses' : 'Show courses';
+    });
+  });
+
   // 滚动时高亮左侧目录
   const links = document.querySelectorAll('.toc a');
   const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
