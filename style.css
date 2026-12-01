@@ -337,12 +337,6 @@ li { margin-bottom: 6px; }
 .expand-btn[aria-expanded="true"] i { transform: rotate(180deg); }
 .expand-btn i { transition: transform .3s; }
 
-/* ===== 可折叠小节：标题下放圆形箭头，样式与 News 相同 ===== */
-.collapsible-section.is-collapsed > :not(h2):not(.sec-toggle) { display: none; }
-.collapsible-section.is-collapsed > h2 { margin-bottom: 8px; }
-.collapsible-section > .sec-toggle { margin-top: 10px; }
-.collapsible-section.is-collapsed > .sec-toggle { margin-top: 0; }
-
 /* ===== Publications ===== */
 .pubs {
   list-style: none;
