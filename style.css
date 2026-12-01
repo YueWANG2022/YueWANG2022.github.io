@@ -506,13 +506,13 @@ a.dissertation-tag:focus-visible { outline: 2px solid var(--link); outline-offse
   vertical-align: middle;
   border: none;
   border-radius: 50%;
-  background: var(--accent-soft);
+  background: #e8e8e5;
   color: var(--link);
   font-size: 10px;
   cursor: pointer;
   transition: background-color .15s, color .15s;
 }
-.tag-toggle:hover { background: #ddd6f0; color: var(--link); }
+.tag-toggle:hover { background: var(--accent-soft); color: var(--link); }
 .tag-toggle i { transition: transform .3s; }
 .tag-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
 #experience .affiliations a { padding: 3px 10px; font-size: 12px; }
